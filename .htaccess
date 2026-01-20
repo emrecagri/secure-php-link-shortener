@@ -1,0 +1,20 @@
+RewriteEngine On
+RewriteBase /
+
+# 1. Veritabanı dosyasının indirilmesini ENGELLE
+<Files "database.sqlite">
+    Order Allow,Deny
+    Deny from all
+</Files>
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# 2. Dizin listelemeyi kapat
+Options -Indexes
+
+# 3. Yönlendirme Kuralı
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?q=$1 [L,QSA]
